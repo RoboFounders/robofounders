@@ -2,6 +2,9 @@ import { ArrowUpRight, Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contacts, media } from "@/content/media";
 
+// Temporarily hide these cards pending client approval; retain profiles and assets.
+const hiddenMemberIds = new Set(["yasumitsu", "hiromichi", "eiichiro"]);
+
 const initials = (name) =>
   name
     .split(" ")
@@ -11,9 +14,8 @@ const initials = (name) =>
 
 export default function Team() {
   const { t } = useLanguage();
-  // Yasumitsu Morita is temporarily hidden pending client approval.
   const visibleMembers = t.team.members.filter(
-    (member) => member.id !== "yasumitsu",
+    (member) => !hiddenMemberIds.has(member.id),
   );
 
   return (
