@@ -385,6 +385,11 @@ const en = {
     ],
     news: [
       [
+        "Dec 7, 2026",
+        "Selected for Japan’s MIC Program; Exhibiting at CES Unveiled 2027",
+        "RoboFounders aims to bridge Japan, the United States, and Southeast Asia, bringing advanced motion and manipulation technologies to the global Physical AI market.",
+      ],
+      [
         "Nov 2026",
         "CES 2027 – Las Vegas\nU.S. Internship & Global Startup Support Opportunities",
         "Join our paid CES event support team in Las Vegas, help grow our U.S. business, or connect with our global robotics community.",

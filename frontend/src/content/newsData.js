@@ -1,7 +1,9 @@
 import { media } from "./media";
 import { ces2027Opportunities } from "./ces2027Opportunities";
+import { ces2027MicExhibition } from "./ces2027MicExhibition";
 
 export const newsArticles = {
+  [ces2027MicExhibition.id]: ces2027MicExhibition,
   [ces2027Opportunities.id]: ces2027Opportunities,
   "usm-ergomotion-partnership": {
     id: "usm-ergomotion-partnership",

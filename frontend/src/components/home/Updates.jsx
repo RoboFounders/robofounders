@@ -16,6 +16,7 @@ const eventImages = [
 
 // Keep these in the same order as the localized news cards.
 const newsCards = [
+  ["ces-2027-mic-overseas-expansion", media.ces2027Mic],
   ["ces-2027-us-internship-opportunities", media.ces2027Hiring, "full-image"],
   ["usm-ergomotion-partnership", media.ergomotionDemo, "contain"],
   ["physical-ai-robotics-partners-2026", media.physicalAiPartners, "contain"],

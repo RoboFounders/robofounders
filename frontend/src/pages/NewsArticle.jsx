@@ -19,6 +19,14 @@ function renderEmphasis(text) {
   );
 }
 
+function renderArticleLinks(text) {
+  return text.split(/(https:\/\/[^\s]+)/g).map((part, index) =>
+    part.startsWith("https://")
+      ? <a className="news-inline-link" href={part} target="_blank" rel="noopener noreferrer" key={index}>{part}</a>
+      : <span key={index}>{renderEmphasis(part)}</span>,
+  );
+}
+
 function NewsCommunityLinks({ links }) {
   return (
     <div className="news-community-links">
@@ -105,7 +113,7 @@ export default function NewsArticle() {
         image={article.images.hero}
       />
       <Navbar />
-      <main id="main-content" className="page-main news-article-page">
+      <main id="main-content" className={`page-main news-article-page${article.compactIntro ? " news-article-compact" : ""}`}>
         {/* Article Hero */}
         <section className="news-hero-section">
           <div className="wrap news-hero-wrap">
@@ -119,7 +127,7 @@ export default function NewsArticle() {
 
             <div className="news-meta-header">
               <span className="news-category-badge">{categoryLabel}</span>
-              <time className="news-date">{article.date}</time>
+              <time className="news-date">{content.dateLabel || article.date}</time>
             </div>
 
             <h1 className="news-title">{content.title}</h1>
@@ -155,7 +163,7 @@ export default function NewsArticle() {
         <article className="section news-body-section">
           <div className="wrap news-content-wrap">
             {/* Lead Paragraph */}
-            <p className={`news-lead-text${content.introParagraphs?.length || showVideoAfterIntro ? " has-intro" : ""}`}>{content.lead}</p>
+            <p className={`news-lead-text${content.introParagraphs?.length || showVideoAfterIntro ? " has-intro" : ""}`}>{renderEmphasis(content.lead)}</p>
             {content.introFeature && (
               <figure className="news-partnership-feature">
                 <img
@@ -186,6 +194,28 @@ export default function NewsArticle() {
               {content.sections.map((section, idx) => (
                 <section key={idx} className="news-section-block">
                   <h2>{section.heading}</h2>
+                  {section.blocks?.map((block, index) => {
+                    if (block.type === "heading") return <h3 className="news-article-subheading" key={index}>{block.text}</h3>;
+                    if (block.type === "quote") return (
+                      <blockquote className="news-section-quote" key={index}>
+                        {block.paragraphs.map((text, paragraphIndex) => <p key={paragraphIndex}>{renderEmphasis(text)}</p>)}
+                      </blockquote>
+                    );
+                    if (block.type === "table") return (
+                      <div className="news-spec-box" key={index}>
+                        <p className="news-detail-labels">{block.headers.join(" / ")}</p>
+                        <ul className="news-bullet-list">
+                          {block.rows.map(([label, value], rowIndex) => <li key={rowIndex}><CheckCircle2 size={18} className="bullet-icon" /><span><strong>{label}</strong><br />{value}</span></li>)}
+                        </ul>
+                      </div>
+                    );
+                    if (block.type === "list") return (
+                      <div className="news-spec-box" key={index}>
+                        <ul className="news-bullet-list">{block.items.map((text, itemIndex) => <li key={itemIndex}><CheckCircle2 size={18} className="bullet-icon" /><span>{renderEmphasis(text)}</span></li>)}</ul>
+                      </div>
+                    );
+                    return <p key={index}>{renderArticleLinks(block.text)}</p>;
+                  })}
                   {section.profile && (
                     <div className="news-researcher-profile">
                       <img
