@@ -85,26 +85,7 @@ export const ces2027MicExhibition = {
           "That experience became one of the foundations for starting RoboFounders.",
           "I believe robotics and Physical AI can help address these challenges by supporting industries facing labor shortages and carrying valuable human skills and expertise into the next generation of technology.",
           "Today, RoboFounders is developing Japanese precision-engineered planetary roller screws under the RoboSure brand, alongside next-generation robotic hands. We are also advancing robotics R&D through our collaboration with Universiti Sains Malaysia, leveraging ERGOMOTION AI motion analysis technology, while working on AI-based visual inspection projects for the Malaysian manufacturing sector.",
-        ],
-      },
-      {
-        heading: "Why CES Unveiled and CES 2027 Matter to Us",
-        paragraphs: [
-          "Participating in CES Unveiled Las Vegas and CES 2027 is about more than simply presenting our technologies.",
-          "It is an opportunity to introduce Japanese engineering capabilities to the global Physical AI and robotics community",
-        ],
-      },
-      {
-        heading: "5. Message from the Founder & CEO",
-        paragraphs: ["Asami Mariel Fukase", "Founder & CEO, RoboFounders Inc.", "Why We Are Taking on CES 2027"],
-        quoteParagraphs: [
-          "As AI advances, we are approaching an era in which robots will increasingly work alongside people. But no matter how intelligent AI becomes, it cannot fully contribute to society without a physical body capable of moving, grasping objects, and performing tasks in the real world.",
-          "My motivation for working in robotics is deeply personal.",
-          "My grandfather founded a small manufacturing workshop in Japan. The business was later passed down to my father and supported Japanese manufacturing for many years. However, a few years ago, the factory was forced to close amid severe labor shortages and other challenges.",
-          "Witnessing this had a profound impact on me. Japan has world-class engineering capabilities, highly skilled craftspeople, and decades of accumulated manufacturing knowledge. Yet much of this expertise is at risk of being lost as businesses struggle with labor shortages and a lack of successors.",
-          "That experience became one of the foundations for starting RoboFounders.",
-          "I believe robotics and Physical AI can help address these challenges by supporting industries facing labor shortages and carrying valuable human skills and expertise into the next generation of technology.",
-          "Today, RoboFounders is developing Japanese precision-engineered planetary roller screws under the RoboSure brand, alongside next-generation robotic hands. We are also advancing robotics R&D through our collaboration with Universiti Sains Malaysia, leveraging ERGOMOTION AI motion analysis technology, while working on AI-based visual inspection projects for the Malaysian manufacturing sector.",
+          "Why CES Unveiled and CES 2027 Matter to Us",
           "Participating in CES Unveiled Las Vegas and CES 2027 is about more than simply presenting our technologies.",
           "It is an opportunity to introduce Japanese engineering capabilities to the global Physical AI and robotics community, and to connect with robotics manufacturers, researchers, companies, and investors who share our vision.",
           "CES Unveiled offers an important opportunity to present our work to international media and technology leaders ahead of the main CES exhibition. As a young startup, we are grateful for the opportunity to take part in this international platform.",
