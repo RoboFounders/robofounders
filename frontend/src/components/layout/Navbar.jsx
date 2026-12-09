@@ -7,24 +7,24 @@ import { media } from "@/content/media";
 import { getPagePath } from "@/lib/locale";
 export const navTargets = [
   "/",
+  "/#news",
   "/products",
   "/#how",
   "/labo",
   "/#solutions",
   "/partnerships",
-  "/#news",
   "/#team",
   "/#contact",
 ];
 
 const navSectionIds = [
   "hero",
+  "news",
   "technology",
   "how",
   "labo",
   "solutions",
   "founders",
-  "news",
   "team",
   "contact",
 ];

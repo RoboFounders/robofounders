@@ -159,32 +159,41 @@ export default function Updates() {
             </div>
           </section>
 
-          <section className="updates-events" aria-labelledby="events-heading">
-            <h3 className="updates-column-title" id="events-heading">{t.updates.events}</h3>
-            <div className="events-list">
-              {t.updates.items.map(([date, tag, title, body], index) => (
-                <article key={title} className="event-item-card">
-                  <div className={`event-media${index === 1 ? " is-startup-world-cup" : ""}`}>
-                    <img
-                      src={eventImages[index % eventImages.length]}
-                      alt={title}
-                      loading="lazy"
-                      width="400"
-                      height="260"
-                    />
-                  </div>
-                  <div className="event-date">
-                    {date}
-                    <span>{tag}</span>
-                  </div>
-                  <div className="event-content">
-                    <h4>{title}</h4>
-                    <p>{body}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EventsTimeline() {
+  const { t } = useLanguage();
+
+  return (
+    <section className="section soft-section" id="events" aria-labelledby="events-heading">
+      <div className="wrap updates-events">
+        <h2 className="updates-column-title" id="events-heading">{t.updates.events}</h2>
+        <div className="events-list">
+          {t.updates.items.map(([date, tag, title, body], index) => (
+            <article key={title} className="event-item-card">
+              <div className={`event-media${index === 1 ? " is-startup-world-cup" : ""}`}>
+                <img
+                  src={eventImages[index % eventImages.length]}
+                  alt={title}
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+              </div>
+              <div className="event-date">
+                {date}
+                <span>{tag}</span>
+              </div>
+              <div className="event-content">
+                <h4>{title}</h4>
+                <p>{body}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

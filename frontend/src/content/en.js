@@ -1,12 +1,12 @@
 const en = {
   nav: [
     "Home",
+    "News & Events",
     "Products",
     "About Us",
     "LABO",
     "Solutions",
     "Partnerships",
-    "News & Events",
     "Our Teams",
     "Contact",
   ],
