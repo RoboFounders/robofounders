@@ -37,6 +37,7 @@ export default function Navbar() {
   const pathname = getPagePath(location.pathname);
   const { hash } = location;
   const menuButton = useRef(null);
+  const header = useRef(null);
   useEffect(() => {
     setOpen(false);
   }, [pathname, hash]);
@@ -54,27 +55,42 @@ export default function Navbar() {
   useEffect(() => {
     if (pathname !== "/") return undefined;
 
-    if (hash) setActiveSection(hash.slice(1));
-
     const sections = navSectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-    if (!sections.length || !("IntersectionObserver" in window)) {
-      return undefined;
-    }
+    if (!sections.length) return undefined;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActiveSection(visible[0].target.id);
-      },
-      { rootMargin: "-22% 0px -62% 0px", threshold: [0, 0.1, 0.25] },
-    );
+    let frame = null;
+    const updateActiveSection = () => {
+      frame = null;
+      const readingLine = (header.current?.getBoundingClientRect().bottom ?? 0) + 24;
+      let current = sections[0];
+      let currentTop = -Infinity;
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top;
+        if (top <= readingLine && top > currentTop) {
+          current = section;
+          currentTop = top;
+        }
+      }
+      setActiveSection(current.id);
+    };
+    const scheduleUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateActiveSection);
+    };
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    const observer = "ResizeObserver" in window ? new ResizeObserver(scheduleUpdate) : null;
+    sections.forEach((section) => observer?.observe(section));
+    if (header.current) observer?.observe(header.current);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      observer?.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
   }, [pathname, hash]);
 
   const links = t.nav.map((label, i) => {
@@ -113,7 +129,7 @@ export default function Navbar() {
       <a className="skip-link" href="#main-content">
         {t.ui.skip}
       </a>
-      <header className="site-header" data-testid="navbar">
+      <header className="site-header" data-testid="navbar" ref={header}>
         <div className="header-inner">
           <Link
             to="/"
