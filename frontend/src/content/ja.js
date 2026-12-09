@@ -40,6 +40,8 @@ const ja = {
     backHome: "ホームに戻る",
     previousNews: "前のニュース",
     nextNews: "次のニュース",
+    previousEvents: "前のイベント",
+    nextEvents: "次のイベント",
     readArticle: "記事を読む",
     readOriginal: "原文を読む",
   },

@@ -158,7 +158,7 @@ export default function Updates() {
               })}
             </div>
           </section>
-
+          <EventsTimeline />
         </div>
       </div>
     </section>
@@ -167,12 +167,31 @@ export default function Updates() {
 
 export function EventsTimeline() {
   const { t } = useLanguage();
+  const eventsRail = useRef(null);
+
+  const scrollEvents = (direction) => {
+    const rail = eventsRail.current;
+    if (!rail) return;
+    rail.scrollBy({
+      left: direction * Math.min(rail.clientWidth * 0.82, 1160),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
 
   return (
-    <section className="section soft-section" id="events" aria-labelledby="events-heading">
-      <div className="wrap updates-events">
-        <h2 className="updates-column-title" id="events-heading">{t.updates.events}</h2>
-        <div className="events-list">
+    <section className="updates-events" id="events" aria-labelledby="events-heading">
+        <div className="updates-section-heading">
+          <h3 className="updates-column-title" id="events-heading">{t.updates.events}</h3>
+          <div className="news-rail-controls" aria-label={t.updates.events}>
+            <button type="button" onClick={() => scrollEvents(-1)} aria-label={t.ui.previousEvents} aria-controls="events-rail">
+              <ArrowLeft size={20} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => scrollEvents(1)} aria-label={t.ui.nextEvents} aria-controls="events-rail">
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div className="events-list" id="events-rail" ref={eventsRail} tabIndex={0} role="region" aria-labelledby="events-heading">
           {t.updates.items.map(([date, tag, title, body], index) => (
             <article key={title} className="event-item-card">
               <div className={`event-media${index === 1 ? " is-startup-world-cup" : ""}`}>
@@ -195,7 +214,6 @@ export function EventsTimeline() {
             </article>
           ))}
         </div>
-      </div>
     </section>
   );
 }

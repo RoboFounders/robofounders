@@ -23,7 +23,7 @@ import InquiryDialog from "@/components/products/InquiryDialog";
 import ProductImage from "@/components/shared/ProductImage";
 import FieldGallery from "@/components/home/FieldGallery";
 import Team from "@/components/home/Team";
-import Updates, { EventsTimeline } from "@/components/home/Updates";
+import Updates from "@/components/home/Updates";
 import AccessibleLoopVideo from "@/components/shared/AccessibleLoopVideo";
 
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -490,7 +490,6 @@ export default function Home() {
             />
           </div>
         </section>
-        <EventsTimeline />
         <Team />
         <section id="contact" className="section contact-section">
           <div className="wrap contact-grid">

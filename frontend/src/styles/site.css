@@ -1703,18 +1703,19 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
 #news-press {
   scroll-margin-top: 150px;
 }
-.updates-events > .updates-column-title {
-  margin-bottom: 26px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--navy);
-}
 .events-list {
   margin-top: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 54px) / 4);
   gap: 18px;
 }
+.events-list:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 5px;
+}
 .events-list article.event-item-card {
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1763,6 +1764,9 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
 .news-tiles {
   display: flex;
   gap: 28px;
+}
+.news-tiles,
+.events-list {
   margin-top: 0;
   padding: 4px 2px 22px;
   overflow-x: auto;
@@ -1773,10 +1777,12 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
   scrollbar-color: var(--brand-blue) transparent;
   touch-action: pan-x pan-y;
 }
-.news-tiles::-webkit-scrollbar {
+.news-tiles::-webkit-scrollbar,
+.events-list::-webkit-scrollbar {
   height: 7px;
 }
-.news-tiles::-webkit-scrollbar-thumb {
+.news-tiles::-webkit-scrollbar-thumb,
+.events-list::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: var(--brand-blue);
 }
@@ -2887,7 +2893,7 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
     width: calc(100% - 64px);
   }
   .events-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: calc((100% - 18px) / 2);
   }
   .hero-grid {
     gap: 35px;
@@ -3399,7 +3405,8 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
     width: 44px;
     height: 44px;
   }
-  .news-tiles {
+  .news-tiles,
+  .events-list {
     gap: 16px;
     margin-inline: -20px;
     padding-inline: 20px;
@@ -3410,7 +3417,7 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
     min-height: 0;
   }
   .events-list {
-    grid-template-columns: 1fr;
+    grid-auto-columns: min(330px, calc(100vw - 56px));
     gap: 16px;
   }
   .events-list article.event-item-card {
@@ -4430,6 +4437,9 @@ html[lang="ja"] .desktop-nav {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .events-list {
+    scroll-behavior: auto;
+  }
   html {
     scroll-behavior: auto;
   }

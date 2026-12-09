@@ -40,6 +40,8 @@ const en = {
     backHome: "Back to home",
     previousNews: "Previous news",
     nextNews: "Next news",
+    previousEvents: "Previous events",
+    nextEvents: "Next events",
     readArticle: "Read full article",
     readOriginal: "Read original article",
   },
