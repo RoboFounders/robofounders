@@ -300,4 +300,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.robofounders.ai/news/onilema-abis-2025" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.robofounders.ai/ja/news/onilema-abis-2025" />
   </url>
+  <url>
+    <loc>https://www.robofounders.ai/news/tech-hub-yokohama-2026</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.robofounders.ai/news/tech-hub-yokohama-2026" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.robofounders.ai/ja/news/tech-hub-yokohama-2026" />
+  </url>
+  <url>
+    <loc>https://www.robofounders.ai/ja/news/tech-hub-yokohama-2026</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.robofounders.ai/news/tech-hub-yokohama-2026" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.robofounders.ai/ja/news/tech-hub-yokohama-2026" />
+  </url>
 </urlset>

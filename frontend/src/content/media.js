@@ -35,6 +35,7 @@ export const media = {
     thao: "/images/team/thao.webp",
   },
   newsBanner: "/images/events/news-banner.jpg",
+  techHubYokohama: "/images/news/tech-hub-yokohama-2026.jpeg",
   ergomotionDemo: "/images/news/usm-ergomotion/ergomotion-analysis.jpeg",
   ces2027: "/images/news/ces-2027-japan-pavilion.png",
   ces2027Hiring: "/images/news/ces-2027-hiring.jpg",

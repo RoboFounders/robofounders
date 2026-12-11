@@ -387,6 +387,11 @@ const en = {
     ],
     news: [
       [
+        "December 11, 2026",
+        "RoboFounders CEO Participates in Global Startup Pitch & Networking Event in Yokohama",
+        "RoboFounders CEO Takes the Stage at TECH HUB YOKOHAMA",
+      ],
+      [
         "Dec 7, 2026",
         "Selected for Japan’s MIC Program; Exhibiting at CES Unveiled 2027",
         "RoboFounders aims to bridge Japan, the United States, and Southeast Asia, bringing advanced motion and manipulation technologies to the global Physical AI market.",

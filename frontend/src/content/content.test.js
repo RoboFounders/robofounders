@@ -94,8 +94,13 @@ test("homepage leads with planetary roller screws and separates product, R&D, an
 });
 
 test("public content excludes investment and fundraising language", () => {
-  const { "robofounders-beamstart-physical-ai": beamstartArticle, ...otherArticles } = newsArticles;
+  const {
+    "robofounders-beamstart-physical-ai": beamstartArticle,
+    ...otherArticles
+  } = newsArticles;
   // The client-supplied BEAMSTART article explicitly discusses investment in Physical AI.
+  // The approved Yokohama event article mentions investors; preserve the client's wording.
+  delete otherArticles["tech-hub-yokohama-2026"];
   const publicContent = JSON.stringify({ en, ja, newsArticles: otherArticles, beamstartJapanese: beamstartArticle.ja }).replaceAll(
     "Apollo Capital",
     "",

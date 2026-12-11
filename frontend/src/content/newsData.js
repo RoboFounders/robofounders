@@ -1,8 +1,10 @@
 import { media } from "./media";
 import { ces2027Opportunities } from "./ces2027Opportunities";
 import { ces2027MicExhibition } from "./ces2027MicExhibition";
+import { techHubYokohama } from "./techHubYokohama";
 
 export const newsArticles = {
+  [techHubYokohama.id]: techHubYokohama,
   [ces2027MicExhibition.id]: ces2027MicExhibition,
   [ces2027Opportunities.id]: ces2027Opportunities,
   "usm-ergomotion-partnership": {
