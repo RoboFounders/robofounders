@@ -11,6 +11,7 @@ import Partnerships from "@/pages/Partnerships";
 import NotFound from "@/pages/NotFound";
 import Privacy from "@/pages/Privacy";
 import NewsArticle from "@/pages/NewsArticle";
+import MediaKit from "@/pages/MediaKit";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import BackToTop from "@/components/shared/BackToTop";
 import ScrollToTopOnNavigate from "@/components/ScrollToTopOnNavigate";
@@ -32,6 +33,7 @@ export default function App() {
               <Route path="news/:slug" element={<NewsArticle />} />
               <Route path="roi-calculator" element={<ROICalculator />} />
               <Route path="privacy" element={<Privacy />} />
+              <Route path="media-kit" element={<MediaKit />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

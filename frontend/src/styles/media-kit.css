@@ -1,0 +1,34 @@
+.mk-resources { padding: 40px 0 48px; scroll-margin-top: calc(var(--nav-height) + 24px); }
+.mk-title { font-size: clamp(32px, 4vw, 46px); margin: 0 0 32px; }
+.mk-asset-section { margin-bottom: 32px; }
+.mk-asset-section:last-child { margin-bottom: 0; }
+.mk-category-heading { margin-bottom: 16px; }
+.mk-category-heading h2 { font-size: 18px; font-weight: 500; margin: 0; }
+.mk-asset-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.mk-asset-card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
+.mk-asset-preview { position: relative; display: flex; align-items: center; justify-content: center; height: 150px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.mk-asset-preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mk-image-link { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.mk-logo-preview { background: white; }
+.mk-logo-preview img { width: 132px; height: 132px; }
+.mk-preview-dark { background: #121d41; }
+.mk-overlay-download { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 11px; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; background: rgba(10,15,26,.74); backdrop-filter: blur(8px); color: white; font-size: 12px; font-weight: 500; transition: background 150ms; }
+.mk-overlay-download:hover { background: rgba(10,15,26,.92); }
+.mk-asset-info { padding: 12px; }
+.mk-asset-info h3 { font-size: 14px; margin: 0 0 4px; min-height: 36px; }
+.mk-asset-info p { font-size: 12px; margin: 0; }
+@media (max-width: 1000px) {
+  .mk-asset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .mk-resources { padding: 28px 0 32px; }
+  .mk-title { margin-bottom: 24px; }
+  .mk-asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mk-asset-preview { height: 120px; }
+  .mk-logo-preview img { width: 110px; height: 110px; }
+  .mk-asset-info { padding: 10px; }
+  .mk-asset-info h3 { font-size: 13px; min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-overlay-download { transition: none; }
+}

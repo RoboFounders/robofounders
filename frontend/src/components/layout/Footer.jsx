@@ -21,7 +21,7 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -57,6 +57,7 @@ export default function Footer() {
                 </Link>
               ))}
               <Link to="/#company-profile">{t.companyProfile.title}</Link>
+              <Link to="/media-kit">{lang === "ja" ? "メディアキット" : "Media Kit"}</Link>
             </div>
           </div>
           <div>
