@@ -16,6 +16,7 @@ const eventImages = [
 
 // Keep these in the same order as the localized news cards.
 const newsCards = [
+  ["ces-2027-precision-engineering-booth-01", "/images/news/ces-2027-precision-engineering/physical-ai-robotics.jpg", "contain"],
   ["tech-hub-yokohama-2026", media.techHubYokohama, "contain"],
   ["ces-2027-mic-overseas-expansion", media.ces2027Mic, "contain"],
   ["ces-2027-us-internship-opportunities", media.ces2027Hiring, "full-image"],

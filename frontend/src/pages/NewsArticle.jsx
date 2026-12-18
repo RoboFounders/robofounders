@@ -12,14 +12,24 @@ import { newsArticles } from "@/content/newsData";
 import { localizePath } from "@/lib/locale";
 
 function renderEmphasis(text) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) =>
     part.startsWith("**") && part.endsWith("**")
       ? <strong key={index}>{part.slice(2, -2)}</strong>
-      : part,
+      : part.startsWith("*") && part.endsWith("*")
+        ? <em key={index}>{part.slice(1, -1)}</em>
+        : part,
   );
 }
 
 function renderArticleLinks(text) {
+  if (/\[[^\]]+\]\(https:\/\//.test(text)) {
+    return text.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/g).map((part, index) => {
+      const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
+      return link
+        ? <a className="news-inline-link" href={link[2]} target="_blank" rel="noopener noreferrer" key={index}>{renderEmphasis(link[1])}</a>
+        : <span key={index}>{renderEmphasis(part)}</span>;
+    });
+  }
   return text.split(/(https:\/\/[^\s]+)/g).map((part, index) =>
     part.startsWith("https://")
       ? <a className="news-inline-link" href={part} target="_blank" rel="noopener noreferrer" key={index}>{part}</a>
@@ -195,6 +205,11 @@ export default function NewsArticle() {
                 <section key={idx} className="news-section-block">
                   <h2>{section.heading}</h2>
                   {section.blocks?.map((block, index) => {
+                    if (block.type === "image") return (
+                      <figure className="news-article-inline-image" key={index}>
+                        <img src={article.images[block.imageKey]} alt={block.alt} loading="lazy" width="965" height="635" />
+                      </figure>
+                    );
                     if (block.type === "heading") return <h3 className="news-article-subheading" key={index}>{block.text}</h3>;
                     if (block.type === "quote") return (
                       <blockquote className="news-section-quote" key={index}>
@@ -214,7 +229,7 @@ export default function NewsArticle() {
                         <ul className="news-bullet-list">{block.items.map((text, itemIndex) => <li key={itemIndex}><CheckCircle2 size={18} className="bullet-icon" /><span>{renderEmphasis(text)}</span></li>)}</ul>
                       </div>
                     );
-                    return <p key={index}>{renderArticleLinks(block.text)}</p>;
+                    return <p key={index} style={block.text.includes("\n") ? { whiteSpace: "pre-line" } : undefined}>{renderArticleLinks(block.text)}</p>;
                   })}
                   {section.profile && (
                     <div className="news-researcher-profile">

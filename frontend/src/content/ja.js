@@ -361,6 +361,7 @@ const ja = {
       ],
     ],
     news: [
+      ["2026年12月18日","CES 2027 Japan Pavilionブース01から世界へ発信。Physical AIの未来を動かす日本の精密製造技術","RoboFounders、JETRO Japan Pavilionで日本製・惑星ローラースクリュー（PRS）と次世代ロボットハンドを紹介"],
       [
         "2026年12月11日",
         "RoboFounders CEO、TECH HUB YOKOHAMAにて海外ディープテック・スタートアップとして登壇",

@@ -12,7 +12,7 @@ export const techHubYokohama = {
   en: {
     title: "RoboFounders CEO Participates in Global Startup Pitch & Networking Event in Yokohama",
     subtitles: ["RoboFounders CEO Takes the Stage at TECH HUB YOKOHAMA"],
-    dateLabel: "December 11, 2026",
+    dateLabel: "Dec 11, 2026",
     lead: "On December 11, 2026, Mariel Asami Fukase, Founder & CEO of RoboFounders, participated as one of the international deep tech startups at the Global Startup Pitch & Networking event held at TECH HUB YOKOHAMA, organized by Campus Create Co., Ltd.",
     introParagraphs: [
       "The event brought together domestic and international startups working across AI, robotics, AI semiconductors, and other advanced technology fields. It provided an opportunity to introduce innovative technologies and explore potential collaborations with Japanese companies, investors, universities, and ecosystem partners.",

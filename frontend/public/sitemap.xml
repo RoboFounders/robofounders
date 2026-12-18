@@ -310,4 +310,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.robofounders.ai/news/tech-hub-yokohama-2026" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.robofounders.ai/ja/news/tech-hub-yokohama-2026" />
   </url>
+  <url>
+    <loc>https://www.robofounders.ai/news/ces-2027-precision-engineering-booth-01</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.robofounders.ai/news/ces-2027-precision-engineering-booth-01" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.robofounders.ai/ja/news/ces-2027-precision-engineering-booth-01" />
+  </url>
+  <url>
+    <loc>https://www.robofounders.ai/ja/news/ces-2027-precision-engineering-booth-01</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.robofounders.ai/news/ces-2027-precision-engineering-booth-01" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.robofounders.ai/ja/news/ces-2027-precision-engineering-booth-01" />
+  </url>
 </urlset>

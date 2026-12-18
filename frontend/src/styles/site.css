@@ -4214,6 +4214,17 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
   line-height: 1.75;
   color: #334155;
 }
+.news-article-inline-image {
+  margin: 28px 0;
+}
+.news-article-inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.news-inline-link {
+  overflow-wrap: anywhere;
+}
 .news-photos-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
