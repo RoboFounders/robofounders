@@ -1,9 +1,9 @@
 // Client-supplied originals from the shared CES 2027 media kit.
 // Keep downloads on our own origin so the native download attribute works.
 export const mediaKitAssets = [
-  { file: "ces-2027-booth-01.png", group: "ces", en: "CES 2027 — Japan Pavilion, Booth 01", ja: "CES 2027 — Japan Pavilion ブース01", detail: "PNG · 809 KB", width: 1280, height: 720 },
-  { file: "robofounders-overview.jpeg", group: "ces", en: "Physical AI & Robotics — CES 2027", ja: "Physical AI & Robotics — CES 2027", detail: "JPEG · 151 KB", width: 1600, height: 900 },
-  { file: "ces-unveiled.jpeg", group: "ces", en: "CES Unveiled Las Vegas 2027", ja: "CES Unveiled Las Vegas 2027", detail: "JPEG · 134 KB", width: 1600, height: 900 },
+  { file: "ces-2027-booth-01.png", group: "images", en: "CES 2027 — Japan Pavilion, Booth 01", ja: "CES 2027 — Japan Pavilion ブース01", detail: "PNG · 809 KB", width: 1280, height: 720 },
+  { file: "robofounders-overview.jpeg", group: "images", en: "Physical AI & Robotics — CES 2027", ja: "Physical AI & Robotics — CES 2027", detail: "JPEG · 151 KB", width: 1600, height: 900 },
+  { file: "ces-unveiled.jpeg", group: "images", en: "CES Unveiled Las Vegas 2027", ja: "CES Unveiled Las Vegas 2027", detail: "JPEG · 134 KB", width: 1600, height: 900 },
   { file: "prs-hero-macro.png", group: "products", en: "Planetary roller screw — macro detail", ja: "遊星ローラーねじ — マクロディテール", detail: "PNG · 2.9 MB", width: 1800, height: 2400 },
   { file: "prs-vertical-roller-detail.png", group: "products", en: "Planetary roller screw — vertical detail", ja: "遊星ローラーねじ — 垂直ディテール", detail: "PNG · 313 KB", width: 1200, height: 1600 },
   { file: "prs-angled-threaded-shaft.png", group: "products", en: "Planetary roller screw — threaded shaft", ja: "遊星ローラーねじ — ねじ軸", detail: "PNG · 621 KB", width: 1200, height: 1600 },
