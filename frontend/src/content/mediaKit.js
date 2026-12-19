@@ -20,6 +20,4 @@ export const mediaKitAssets = [
   { file: "robosure-prs.webp", group: "images", en: "RoboSure planetary roller screw", ja: "RoboSure 遊星ローラースクリュー", detail: "WebP · 76 KB", width: 962, height: 954 },
   { file: "mariel-asami-fukase.jpg", group: "images", en: "CEO Mariel Asami Fukase", ja: "CEO Mariel Asami Fukase", detail: "JPG · 1.3 MB", width: 2732, height: 2879 },
   { file: "usm-collaboration.jpeg", group: "images", en: "RoboFounders with USM", ja: "RoboFoundersとUSM", detail: "JPEG · 259 KB", width: 1600, height: 1460 },
-  { file: "ces-2027-press-release-en.pdf", group: "press", en: "CES 2027 press release — English", ja: "CES 2027 プレスリリース — 英語", detail: "PDF · English · 363 KB", document: true, language: "English" },
-  { file: "ces-2027-press-release-ja.pdf", group: "press", en: "CES 2027 press release — Japanese", ja: "CES 2027 プレスリリース — 日本語", detail: "PDF · 日本語 · 932 KB", document: true, language: "日本語" },
 ];
