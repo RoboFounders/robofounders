@@ -10,11 +10,13 @@ import "@/styles/media-kit.css";
 const copy = {
   en: {
     title: "Media Kit",
+    ces: "CES 2027",
     description: "Download RoboFounders product photos, logos, images, and press releases for CES 2027.",
     products: "Product photos", logos: "Brand logos", images: "Images & photography", press: "Press releases", download: "Download", preview: "View full image", open: "View press release",
   },
   ja: {
     title: "メディアキット",
+    ces: "CES 2027",
     description: "CES 2027向けのRoboFoundersの製品写真、ロゴ、画像、プレスリリースをダウンロードできます。",
     products: "製品写真", logos: "ブランドロゴ", images: "画像・写真", press: "プレスリリース", download: "ダウンロード", preview: "画像を拡大する", open: "プレスリリースを見る",
   },
@@ -32,7 +34,7 @@ export default function MediaKit() {
         <section className="mk-resources" id="assets">
           <div className="wrap">
             <h1 className="mk-title">{c.title}</h1>
-            {["products", "logos", "images", "press"].map(group => (
+            {["ces", "products", "logos", "images", "press"].map(group => (
               <section className="mk-asset-section" key={group} aria-labelledby={`mk-${group}`}>
                 <div className="mk-category-heading"><h2 id={`mk-${group}`}>{c[group]}</h2></div>
                 <div className={`mk-asset-grid mk-asset-grid-${group}`}>
