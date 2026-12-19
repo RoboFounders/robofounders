@@ -457,6 +457,18 @@ button:disabled {
   object-fit: cover;
   border-radius: 8px;
 }
+.roller-hero-video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: var(--brand-night);
+}
+.roller-hero-video > img,
+.roller-hero-video > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .hero-media img.hero-video-brandmark,
 .hero-video-container img.hero-video-brandmark,
 .hero-video-brandmark {

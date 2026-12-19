@@ -53,6 +53,7 @@ const en = {
       "RoboFounders is a Japanese deep tech company developing planetary roller screws and precision motion components for humanoid robots and industrial automation.",
   },
   hero: {
+    videoLabel: "Planetary roller screw and Physical AI product demonstration",
     label: "Japan × ASEAN × USA",
     title: "Planetary Roller Screws",
     accent: "for Humanoid Robots and Industrial Automation",

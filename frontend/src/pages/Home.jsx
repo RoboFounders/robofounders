@@ -25,6 +25,7 @@ import FieldGallery from "@/components/home/FieldGallery";
 import Team from "@/components/home/Team";
 import Updates from "@/components/home/Updates";
 import AccessibleLoopVideo from "@/components/shared/AccessibleLoopVideo";
+import HeroProductVideo from "@/components/home/HeroProductVideo";
 
 import { useLanguage } from "@/contexts/LanguageContext";
 import { media } from "@/content/media";
@@ -82,7 +83,7 @@ export default function Home() {
               </div>
             </div>
             <figure className="hero-media roller-hero-media">
-              <ProductImage path={closeUp} alt={product.imageAlt} eager />
+              <HeroProductVideo label={t.hero.videoLabel} />
               <figcaption>
                 <span>{t.technology.label}</span>
                 <strong>{product.name}</strong>

@@ -9,6 +9,8 @@ export const media = {
   founder: "/images/team/mariel.webp",
   rofi: "/images/home/rofi-3d.png",
   homeVideo: "/videos/home/physical-ai-concept.mp4?v=20261005",
+  rollerHeroVideo: "/videos/home/planetary-roller-screw-hero.mp4",
+  rollerHeroPoster: "/images/home/planetary-roller-screw-hero-poster.webp",
   conceptFilm: "/videos/home/robofounders-one-minute.mp4",
   conceptFilmPoster: "/images/home/robofounders-one-minute-poster.jpg",
   home: {

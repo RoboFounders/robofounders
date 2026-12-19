@@ -53,6 +53,7 @@ const ja = {
       "RoboFoundersは、ヒューマノイドロボットや産業自動化向けに遊星ローラーねじと精密駆動部品を開発する日本のディープテック企業です。",
   },
   hero: {
+    videoLabel: "遊星ローラーねじとPhysical AIの製品紹介動画",
     label: "Japan × ASEAN × USA",
     title: "遊星ローラーねじ",
     accent: "ヒューマノイドロボット・産業自動化向け",
