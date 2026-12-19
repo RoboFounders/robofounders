@@ -5,6 +5,7 @@ export const mediaKitAssets = [
   { file: "robofounders-overview.jpeg", group: "images", en: "Physical AI & Robotics — CES 2027", ja: "Physical AI & Robotics — CES 2027", detail: "JPEG · 151 KB", width: 1600, height: 900 },
   { file: "ces-unveiled.jpeg", group: "images", en: "CES Unveiled Las Vegas 2027", ja: "CES Unveiled Las Vegas 2027", detail: "JPEG · 134 KB", width: 1600, height: 900 },
   { file: "prs-hero-macro.png", group: "products", en: "Planetary roller screw — macro detail", ja: "遊星ローラーねじ — マクロディテール", detail: "PNG · 2.9 MB", width: 1800, height: 2400 },
+  { file: "robosure-prs.webp", group: "products", en: "RoboSure planetary roller screw", ja: "RoboSure 遊星ローラースクリュー", detail: "WebP · 76 KB", width: 962, height: 954 },
   { file: "prs-vertical-roller-detail.png", group: "products", en: "Planetary roller screw — vertical detail", ja: "遊星ローラーねじ — 垂直ディテール", detail: "PNG · 313 KB", width: 1200, height: 1600 },
   { file: "prs-angled-threaded-shaft.png", group: "products", en: "Planetary roller screw — threaded shaft", ja: "遊星ローラーねじ — ねじ軸", detail: "PNG · 621 KB", width: 1200, height: 1600 },
   { file: "prs-full-assembly-diagonal-01.png", group: "products", en: "Planetary roller screw — full assembly 01", ja: "遊星ローラーねじ — 全体図 01", detail: "PNG · 421 KB", width: 1600, height: 1200 },
@@ -17,7 +18,6 @@ export const mediaKitAssets = [
   { file: "robofounders-logo-vertical-cosmic-blue.png", group: "logos", en: "RoboFounders — cosmic blue logo", ja: "RoboFounders — コズミックブルーロゴ", detail: "PNG · 1.2 MB", width: 1536, height: 1024 },
   { file: "robofounders-logo.svg", group: "logos", en: "RoboFounders — cosmic blue logo (SVG)", ja: "RoboFounders — コズミックブルーロゴ（SVG）", detail: "SVG · 1.6 MB", width: 1536, height: 1024 },
   { file: "physicalsi-logo.jpg", group: "logos", en: "PhysicalSI logo", ja: "PhysicalSI ロゴ", detail: "JPG · 50 KB", width: 1840, height: 480, wide: true },
-  { file: "robosure-prs.webp", group: "images", en: "RoboSure planetary roller screw", ja: "RoboSure 遊星ローラースクリュー", detail: "WebP · 76 KB", width: 962, height: 954 },
   { file: "mariel-asami-fukase.jpg", group: "images", en: "CEO Mariel Asami Fukase", ja: "CEO Mariel Asami Fukase", detail: "JPG · 1.3 MB", width: 2732, height: 2879 },
   { file: "usm-collaboration.jpeg", group: "images", en: "RoboFounders with USM", ja: "RoboFoundersとUSM", detail: "JPEG · 259 KB", width: 1600, height: 1460 },
 ];
