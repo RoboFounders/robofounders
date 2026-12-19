@@ -38,7 +38,7 @@ export default function MediaKit() {
                 <div className={`mk-asset-grid mk-asset-grid-${group}`}>
                   {mediaKitAssets.filter(asset => asset.group === group).map(asset => (
                     <article className="mk-asset-card" key={asset.file}>
-                      <div className={`mk-asset-preview ${group === "logos" ? "mk-logo-preview" : ""} ${asset.dark ? "mk-preview-dark" : ""}`}>
+                      <div className={`mk-asset-preview ${group === "logos" ? "mk-logo-preview" : ""} ${asset.dark ? "mk-preview-dark" : ""} ${asset.wide ? "mk-logo-wide" : ""}`}>
                         <a className="mk-image-link" href={`/media-kit/${asset.file}`} target="_blank" rel="noopener noreferrer" aria-label={`${c.preview}: ${asset[lang]}`}>
                           <img src={`/media-kit/${asset.file}`} alt={asset[lang]} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
                         </a>
