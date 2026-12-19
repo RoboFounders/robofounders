@@ -1,13 +1,25 @@
-// Client-supplied originals from the shared CES 2027 media kit, retrieved 2026-12-18.
+// Client-supplied originals from the shared CES 2027 media kit.
 // Keep downloads on our own origin so the native download attribute works.
 export const mediaKitAssets = [
+  { file: "prs-hero-macro.png", group: "products", en: "Planetary roller screw — macro detail", ja: "遊星ローラーねじ — マクロディテール", detail: "PNG · 2.9 MB", width: 1800, height: 2400 },
+  { file: "prs-vertical-roller-detail.png", group: "products", en: "Planetary roller screw — vertical detail", ja: "遊星ローラーねじ — 垂直ディテール", detail: "PNG · 313 KB", width: 1200, height: 1600 },
+  { file: "prs-angled-threaded-shaft.png", group: "products", en: "Planetary roller screw — threaded shaft", ja: "遊星ローラーねじ — ねじ軸", detail: "PNG · 621 KB", width: 1200, height: 1600 },
+  { file: "prs-full-assembly-diagonal-01.png", group: "products", en: "Planetary roller screw — full assembly 01", ja: "遊星ローラーねじ — 全体図 01", detail: "PNG · 421 KB", width: 1600, height: 1200 },
+  { file: "prs-full-assembly-diagonal-02.png", group: "products", en: "Planetary roller screw — full assembly 02", ja: "遊星ローラーねじ — 全体図 02", detail: "PNG · 683 KB", width: 1200, height: 1600 },
+  { file: "prs-nut-and-roller-perspective.png", group: "products", en: "Planetary roller screw — nut & roller", ja: "遊星ローラーねじ — ナットとローラー", detail: "PNG · 658 KB", width: 1600, height: 1200 },
   { file: "logo-navy.jpg", group: "logos", en: "RoboFounders — navy logo", ja: "RoboFounders — ネイビーロゴ", detail: "JPG · 224 KB", width: 2274, height: 2274 },
   { file: "logo-white.jpg", group: "logos", en: "RoboFounders — white logo", ja: "RoboFounders — ホワイトロゴ", detail: "JPG · 224 KB", width: 2274, height: 2274, dark: true },
   { file: "physicalsi-logo.jpg", group: "logos", en: "PhysicalSI logo", ja: "PhysicalSI ロゴ", detail: "JPG · 50 KB", width: 1840, height: 480, wide: true },
+  { file: "robofounders-wordmark-horizontal-white.png", group: "logos", en: "RoboFounders — white wordmark", ja: "RoboFounders — ホワイトワードマーク", detail: "PNG · 214 KB", width: 2172, height: 724, wide: true, dark: true },
+  { file: "robofounders-logo-vertical-black.jpg", group: "logos", en: "RoboFounders — black logo", ja: "RoboFounders — ブラックロゴ", detail: "JPG · 191 KB", width: 2274, height: 2274 },
+  { file: "robofounders-logo-vertical-cosmic-blue.png", group: "logos", en: "RoboFounders — cosmic blue logo", ja: "RoboFounders — コズミックブルーロゴ", detail: "PNG · 1.2 MB", width: 1536, height: 1024 },
+  { file: "robofounders-logo.svg", group: "logos", en: "RoboFounders — cosmic blue logo (SVG)", ja: "RoboFounders — コズミックブルーロゴ（SVG）", detail: "SVG · 1.6 MB", width: 1536, height: 1024 },
   { file: "robosure-prs.webp", group: "images", en: "RoboSure planetary roller screw", ja: "RoboSure 遊星ローラースクリュー", detail: "WebP · 76 KB", width: 962, height: 954 },
   { file: "mariel-asami-fukase.jpg", group: "images", en: "CEO Mariel Asami Fukase", ja: "CEO Mariel Asami Fukase", detail: "JPG · 1.3 MB", width: 2732, height: 2879 },
   { file: "ces-unveiled.jpeg", group: "images", en: "CES Unveiled Las Vegas 2027", ja: "CES Unveiled Las Vegas 2027", detail: "JPEG · 134 KB", width: 1600, height: 900 },
   { file: "robofounders-overview.jpeg", group: "images", en: "Physical AI & Robotics — CES 2027", ja: "Physical AI & Robotics — CES 2027", detail: "JPEG · 151 KB", width: 1600, height: 900 },
   { file: "ces-2027-booth-01.png", group: "images", en: "CES 2027 — Japan Pavilion, Booth 01", ja: "CES 2027 — Japan Pavilion ブース01", detail: "PNG · 809 KB", width: 1280, height: 720 },
   { file: "usm-collaboration.jpeg", group: "images", en: "RoboFounders with USM", ja: "RoboFoundersとUSM", detail: "JPEG · 259 KB", width: 1600, height: 1460 },
+  { file: "ces-2027-press-release-en.pdf", group: "press", en: "CES 2027 press release — English", ja: "CES 2027 プレスリリース — 英語", detail: "PDF · English · 363 KB", document: true, language: "English" },
+  { file: "ces-2027-press-release-ja.pdf", group: "press", en: "CES 2027 press release — Japanese", ja: "CES 2027 プレスリリース — 日本語", detail: "PDF · 日本語 · 932 KB", document: true, language: "日本語" },
 ];

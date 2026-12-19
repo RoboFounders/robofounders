@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageMeta from "@/components/shared/PageMeta";
@@ -10,13 +10,13 @@ import "@/styles/media-kit.css";
 const copy = {
   en: {
     title: "Media Kit",
-    description: "Download RoboFounders logos and images for CES 2027.",
-    logos: "Brand logos", images: "Images & photography", download: "Download", preview: "View full image",
+    description: "Download RoboFounders product photos, logos, images, and press releases for CES 2027.",
+    products: "Product photos", logos: "Brand logos", images: "Images & photography", press: "Press releases", download: "Download", preview: "View full image", open: "View press release",
   },
   ja: {
     title: "メディアキット",
-    description: "CES 2027向けのRoboFoundersのロゴと画像をダウンロードできます。",
-    logos: "ブランドロゴ", images: "画像・写真", download: "ダウンロード", preview: "画像を拡大する",
+    description: "CES 2027向けのRoboFoundersの製品写真、ロゴ、画像、プレスリリースをダウンロードできます。",
+    products: "製品写真", logos: "ブランドロゴ", images: "画像・写真", press: "プレスリリース", download: "ダウンロード", preview: "画像を拡大する", open: "プレスリリースを見る",
   },
 };
 
@@ -32,15 +32,19 @@ export default function MediaKit() {
         <section className="mk-resources" id="assets">
           <div className="wrap">
             <h1 className="mk-title">{c.title}</h1>
-            {["logos", "images"].map(group => (
+            {["products", "logos", "images", "press"].map(group => (
               <section className="mk-asset-section" key={group} aria-labelledby={`mk-${group}`}>
                 <div className="mk-category-heading"><h2 id={`mk-${group}`}>{c[group]}</h2></div>
                 <div className={`mk-asset-grid mk-asset-grid-${group}`}>
                   {mediaKitAssets.filter(asset => asset.group === group).map(asset => (
                     <article className="mk-asset-card" key={asset.file}>
                       <div className={`mk-asset-preview ${group === "logos" ? "mk-logo-preview" : ""} ${asset.dark ? "mk-preview-dark" : ""} ${asset.wide ? "mk-logo-wide" : ""}`}>
-                        <a className="mk-image-link" href={`/media-kit/${asset.file}`} target="_blank" rel="noopener noreferrer" aria-label={`${c.preview}: ${asset[lang]}`}>
-                          <img src={`/media-kit/${asset.file}`} alt={asset[lang]} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
+                        <a className="mk-image-link" href={`/media-kit/${asset.file}`} target="_blank" rel="noopener noreferrer" aria-label={`${asset.document ? c.open : c.preview}: ${asset[lang]}`}>
+                          {asset.document ? (
+                            <span className="mk-document-preview"><FileText size={38} aria-hidden="true" /><span>PDF · {asset.language}</span></span>
+                          ) : (
+                            <img src={`/media-kit/thumbnails/${asset.file.replace(/\.[^.]+$/, ".webp")}`} alt={asset[lang]} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
+                          )}
                         </a>
                         <a className="mk-overlay-download" href={`/media-kit/${asset.file}`} download aria-label={`${c.download}: ${asset[lang]}`}><Download size={15} aria-hidden="true" /><span>{c.download}</span></a>
                       </div>
