@@ -124,6 +124,17 @@ export default function Navbar() {
       </Link>
     );
   });
+  const mediaKitLink = (
+    <Link
+      to="/media-kit"
+      className="nav-media-kit"
+      aria-current={pathname.replace(/\/$/, "") === "/media-kit" ? "page" : undefined}
+      onClick={() => setOpen(false)}
+    >
+      {t.ui.mediaKit}
+      <ArrowUpRight size={14} aria-hidden="true" />
+    </Link>
+  );
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -196,7 +207,7 @@ export default function Navbar() {
           </div>
         </div>
         <nav className="desktop-nav" aria-label={t.footer.explore}>
-          <div className="desktop-nav-inner">{links}</div>
+          <div className="desktop-nav-inner">{links}{mediaKitLink}</div>
         </nav>
         <nav
           id="mobile-menu"
@@ -205,6 +216,7 @@ export default function Navbar() {
           hidden={!open}
         >
           {links}
+          {mediaKitLink}
         </nav>
       </header>
     </>

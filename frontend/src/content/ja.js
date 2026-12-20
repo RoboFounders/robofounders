@@ -11,6 +11,7 @@ const ja = {
     "お問い合わせ",
   ],
   ui: {
+    mediaKit: "メディアキット",
     contact: "お問い合わせ",
     explore: "製品を見る",
     details: "製品の詳細を見る",

@@ -11,6 +11,7 @@ const en = {
     "Contact",
   ],
   ui: {
+    mediaKit: "Media Kit",
     contact: "Contact us",
     explore: "Explore products",
     details: "Explore product",

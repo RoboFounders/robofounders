@@ -79,6 +79,27 @@ function scrollTo(position) {
 
 const activeLink = () => container.querySelector('.desktop-nav a[aria-current="page"]');
 
+test.each([
+  ["/media-kit", "/media-kit", "Media Kit", "Contact"],
+  ["/ja/media-kit/", "/ja/media-kit", "メディアキット", "お問い合わせ"],
+])("media kit navigation is localized and follows Contact on %s", (pathname, href, label, contact) => {
+  useLocation.mockReturnValue({ pathname, search: "", hash: "" });
+  renderNav();
+  for (const nav of container.querySelectorAll("nav")) {
+    const link = nav.querySelector(".nav-media-kit");
+    expect(link.getAttribute("href")).toBe(href);
+    expect(link.textContent).toBe(label);
+    expect(link.getAttribute("aria-current")).toBe("page");
+    expect(link.previousElementSibling.textContent).toBe(contact);
+    expect(nav.querySelector("a:last-child")).toBe(link);
+  }
+  const toggle = container.querySelector('[data-testid="nav-mobile-toggle"]');
+  act(() => toggle.click());
+  expect(container.querySelector("#mobile-menu").hidden).toBe(false);
+  act(() => container.querySelector("#mobile-menu .nav-media-kit").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+  expect(container.querySelector("#mobile-menu").hidden).toBe(true);
+});
+
 test("scrolling keeps News & Events active throughout news and its nested Events Timeline", () => {
   renderNav();
   expect(activeLink().textContent).toBe("Home");
