@@ -132,6 +132,7 @@ export default function Navbar() {
       onClick={() => setOpen(false)}
     >
       {t.ui.mediaKit}
+      <ArrowUpRight size={14} aria-hidden="true" />
     </Link>
   );
   return (

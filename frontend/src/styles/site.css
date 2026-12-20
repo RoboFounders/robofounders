@@ -410,6 +410,12 @@ button:disabled {
 .mobile-nav[hidden] {
   display: none;
 }
+.desktop-nav a.nav-media-kit,
+.mobile-nav a.nav-media-kit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 /* Home hero */
 .home-hero {
   background:
