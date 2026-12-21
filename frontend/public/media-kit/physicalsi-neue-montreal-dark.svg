@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" width="1840" height="480" fill="none">
+  <rect width="460" height="120" rx="20" fill="#06142C"/>
+  <g transform="translate(28, 22)">
+    <path d="M 18 14 H 35 C 46 14 53 20.5 53 28.5 C 53 36.5 46 43 35 43 H 28" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="15" cy="50" r="9" fill="#00C2FF"/>
+  </g>
+  <text x="108" y="75" font-family="'Neue Montreal', 'PP Neue Montreal', 'Inter', 'Helvetica Neue', sans-serif" font-size="52" font-weight="700" fill="#FFFFFF" letter-spacing="-0.8">PhysicalSI</text>
+</svg>
