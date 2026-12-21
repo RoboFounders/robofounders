@@ -1,4 +1,5 @@
-import { Download } from "lucide-react";
+import { ChevronDown, Download } from "lucide-react";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageMeta from "@/components/shared/PageMeta";
@@ -42,7 +43,18 @@ export default function MediaKit() {
                         <a className="mk-image-link" href={`/media-kit/${asset.file}`} target="_blank" rel="noopener noreferrer" aria-label={`${c.preview}: ${asset[lang]}`}>
                           <img src={`/media-kit/thumbnails/${asset.file.replace(/\.[^.]+$/, ".webp")}`} alt={asset[lang]} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
                         </a>
-                        <a className="mk-overlay-download" href={`/media-kit/${asset.file}`} download aria-label={`${c.download}: ${asset[lang]}`}><Download size={15} aria-hidden="true" /><span>{c.download}</span></a>
+                        {asset.formats ? (
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <button type="button" className="mk-overlay-download" aria-label={`${c.download}: ${asset[lang]}`}><Download size={15} aria-hidden="true" /><span>{c.download}</span><ChevronDown size={12} aria-hidden="true" /></button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="mk-format-menu">
+                              {asset.formats.map(format => <DropdownMenuItem asChild key={format.file}><a href={`/media-kit/${format.file}`} download aria-label={`${c.download}: ${asset[lang]} (${format.label})`}>{format.label}</a></DropdownMenuItem>)}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        ) : (
+                          <a className="mk-overlay-download" href={`/media-kit/${asset.file}`} download aria-label={`${c.download}: ${asset[lang]}`}><Download size={15} aria-hidden="true" /><span>{c.download}</span></a>
+                        )}
                       </div>
                       <div className="mk-asset-info"><h3>{asset[lang]}</h3><p>{asset.detail}</p></div>
                     </article>

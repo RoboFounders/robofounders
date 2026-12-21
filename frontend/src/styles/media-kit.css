@@ -15,6 +15,8 @@
 .mk-preview-dark { background: #121d41; }
 .mk-overlay-download { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 11px; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; background: rgba(10,15,26,.74); backdrop-filter: blur(8px); color: white; font-size: 12px; font-weight: 500; transition: background 150ms; }
 .mk-overlay-download:hover { background: rgba(10,15,26,.92); }
+.mk-overlay-download { cursor: pointer; }
+.mk-format-menu a { min-height: 44px; padding: 8px 12px; cursor: pointer; }
 .mk-asset-info { padding: 12px; }
 .mk-asset-info h3 { font-size: 14px; margin: 0 0 4px; min-height: 36px; }
 .mk-asset-info p { font-size: 12px; margin: 0; }
