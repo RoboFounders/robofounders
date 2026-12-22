@@ -18,6 +18,8 @@ The website communicates a clear missionâ€”**Protect People. Automate Danger.**â
 
 ## Technology
 
+Client-managed news is supported through Sanity Studio. See [Sanity news setup and client handoff](docs/SANITY_NEWS_SETUP.md) for account setup, environment variables, production configuration, and publishing instructions.
+
 | Area | Implementation |
 | --- | --- |
 | Application | React 19 |

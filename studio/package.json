@@ -1,0 +1,20 @@
+{
+  "name": "robofounders-news-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "validate": "sanity schema validate",
+    "check:schema": "node scripts/check-schema.mjs"
+  },
+  "engines": { "node": ">=22.12" },
+  "dependencies": {
+    "sanity": "4.22.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "styled-components": "^6.1.19"
+  }
+}

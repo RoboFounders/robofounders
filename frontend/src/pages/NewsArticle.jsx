@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Link from "@/components/shared/SiteLink";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Quote, Sparkles, Linkedin, Youtube, Instagram, Facebook } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
@@ -8,8 +8,8 @@ import PageMeta from "@/components/shared/PageMeta";
 import AccessibleLoopVideo from "@/components/shared/AccessibleLoopVideo";
 import ContactAddressImage from "@/components/shared/ContactAddressImage";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { newsArticles } from "@/content/newsData";
-import { localizePath } from "@/lib/locale";
+import { useNews } from "@/contexts/NewsContext";
+import NotFound from "@/pages/NotFound";
 
 function renderEmphasis(text) {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, index) =>
@@ -94,10 +94,20 @@ function NewsVideo({ video, poster, posterAlt, label, caption }) {
 export default function NewsArticle() {
   const { slug = "x-hub-tokyo-boston" } = useParams();
   const { lang, t } = useLanguage();
-  const article = newsArticles[slug];
+  const { articles, loading, error, retry } = useNews();
+  const article = Object.prototype.hasOwnProperty.call(articles, slug) ? articles[slug] : undefined;
 
   if (!article) {
-    return <Navigate to={localizePath("/", lang)} replace />;
+    if (!loading && !error) return <NotFound />;
+    return <>
+      <Navbar />
+      <PageMeta title={lang === "ja" ? "ニュース" : "News"} noIndex />
+      <main id="main-content" className="page-main"><section className="section wrap" aria-live="polite">
+        <h1>{loading ? (lang === "ja" ? "ニュースを読み込み中…" : "Loading article…") : (lang === "ja" ? "ニュースを読み込めませんでした" : "Unable to load this article")}</h1>
+        {error && !loading && <button className="button primary" type="button" onClick={retry}>{lang === "ja" ? "再試行" : "Try again"}</button>}
+      </section></main>
+      <Footer />
+    </>;
   }
 
   const content = article[lang] || article.en;
@@ -203,11 +213,12 @@ export default function NewsArticle() {
             <div className="news-sections-flow">
               {content.sections.map((section, idx) => (
                 <section key={idx} className="news-section-block">
-                  <h2>{section.heading}</h2>
+                  {section.heading && <h2>{section.heading}</h2>}
                   {section.blocks?.map((block, index) => {
                     if (block.type === "image") return (
                       <figure className="news-article-inline-image" key={index}>
                         <img src={article.images[block.imageKey]} alt={block.alt} loading="lazy" width="965" height="635" />
+                        {block.caption && <figcaption>{block.caption}</figcaption>}
                       </figure>
                     );
                     if (block.type === "heading") return <h3 className="news-article-subheading" key={index}>{block.text}</h3>;

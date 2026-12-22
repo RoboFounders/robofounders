@@ -3,6 +3,7 @@ import Link from "@/components/shared/SiteLink";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { media } from "@/content/media";
+import { useNews } from "@/contexts/NewsContext";
 
 const eventImages = [
   media.bostonAiWeek, // boston-ai-week
@@ -40,7 +41,19 @@ const newsCards = [
 ];
 
 export default function Updates() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const { published } = useNews();
+  const cards = [
+    ...published.map((article) => {
+      const content = article[lang] || article.en;
+      return { slug: article.id, image: article.images.hero, imageStyle: article.heroDisplay,
+        date: content.dateLabel, title: content.title, body: content.lead };
+    }),
+    ...t.updates.news.map(([date, title, body], index) => {
+      const [slug, image = media.newsBanner, imageStyle] = newsCards[index] || [];
+      return { slug, image, imageStyle, date, title, body };
+    }),
+  ];
   const newsRail = useRef(null);
   const scrollDirection = useRef(0);
   const scrollFrame = useRef(null);
@@ -113,8 +126,7 @@ export default function Updates() {
               onPointerLeave={stopRailScroll}
               onPointerCancel={stopRailScroll}
             >
-              {t.updates.news.map(([date, title, body], index) => {
-                const [slug, image = media.newsBanner, imageStyle] = newsCards[index] || [];
+              {cards.map(({ slug, image, imageStyle, date, title, body }) => {
                 const isLinked = Boolean(slug);
                 const CardTag = isLinked ? Link : "article";
                 const cardProps = isLinked
@@ -122,7 +134,7 @@ export default function Updates() {
                   : { className: "news-tile-card" };
 
                 return (
-                  <CardTag key={title} {...cardProps}>
+                  <CardTag key={slug || title} {...cardProps}>
                     <div
                       style={imageStyle === "kabilan" ? { "--kabilan-image": `url(${image})` } : undefined}
                       className={`news-media${imageStyle ? ` is-${imageStyle}` : ""}`}
