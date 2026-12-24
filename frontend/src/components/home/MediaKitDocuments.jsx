@@ -23,7 +23,11 @@ const copy = {
 };
 
 function cover(document) {
-  return `/media-kit/thumbnails/${document.file.replace(/\.pdf$/, ".webp")}`;
+  return `/media-kit/thumbnails/${document.file.replace(/\.pdf$/, ".webp")}${revisionSuffix(document)}`;
+}
+
+function revisionSuffix(document) {
+  return document.revision ? `?v=${document.revision}` : "";
 }
 
 export default function MediaKitDocuments() {
@@ -86,10 +90,10 @@ export default function MediaKitDocuments() {
             {selected && <>
               <header className="mk-reader-header">
                 <div><DialogTitle className="mk-reader-title">{selected[lang]}</DialogTitle><DialogDescription className="mk-reader-meta">{metadata(selected)}</DialogDescription></div>
-                <div className="mk-reader-actions"><a className="mk-document-primary" href={`/media-kit/${selected.file}`} download><Download size={16} aria-hidden="true" />{c.download}</a><div className="mk-reader-zoom"><button type="button" onClick={() => setZoom(value => Math.max(1, value - .25))} disabled={zoom === 1} aria-label={c.zoomOut}><Minus size={15} aria-hidden="true" /></button><span aria-live="polite">{Math.round(zoom * 100)}%</span><button type="button" onClick={() => setZoom(value => Math.min(3, value + .25))} disabled={zoom === 3} aria-label={c.zoomIn}><Plus size={15} aria-hidden="true" /></button></div><DialogClose className="mk-reader-close" aria-label={c.close}><X size={20} aria-hidden="true" /></DialogClose></div>
+                <div className="mk-reader-actions"><a className="mk-document-primary" href={`/media-kit/${selected.file}${revisionSuffix(selected)}`} download><Download size={16} aria-hidden="true" />{c.download}</a><div className="mk-reader-zoom"><button type="button" onClick={() => setZoom(value => Math.max(1, value - .25))} disabled={zoom === 1} aria-label={c.zoomOut}><Minus size={15} aria-hidden="true" /></button><span aria-live="polite">{Math.round(zoom * 100)}%</span><button type="button" onClick={() => setZoom(value => Math.min(3, value + .25))} disabled={zoom === 3} aria-label={c.zoomIn}><Plus size={15} aria-hidden="true" /></button></div><DialogClose className="mk-reader-close" aria-label={c.close}><X size={20} aria-hidden="true" /></DialogClose></div>
               </header>
               <div className="mk-reader-pages" style={{ "--mk-reader-zoom": zoom }} tabIndex={0} role="region" aria-label={selected[lang]}>
-                {Array.from({ length: selected.pages }, (_, index) => <figure key={`${selected.file}-${index}`}><img src={`/media-kit/pages/${selected.file.replace(/\.pdf$/, "")}-${index + 1}.webp`} alt={`${selected[lang]} — ${c.page} ${index + 1} ${c.of} ${selected.pages}`} loading={index ? "lazy" : "eager"} width={selected.width} height={selected.height} /><figcaption>{index + 1} / {selected.pages}</figcaption></figure>)}
+                {Array.from({ length: selected.pages }, (_, index) => <figure key={`${selected.file}-${index}`}><img src={`/media-kit/pages/${selected.file.replace(/\.pdf$/, "")}-${index + 1}.webp${revisionSuffix(selected)}`} alt={`${selected[lang]} — ${c.page} ${index + 1} ${c.of} ${selected.pages}`} loading={index ? "lazy" : "eager"} width={selected.width} height={selected.height} /><figcaption>{index + 1} / {selected.pages}</figcaption></figure>)}
               </div>
             </>}
           </DialogPrimitive.Content>

@@ -1,7 +1,7 @@
 // Client-supplied originals from the shared CES 2027 media kit.
 // Keep downloads on our own origin so the native download attribute works.
 export const mediaKitDocuments = [
-  { file: "robofounders-ces-2027-media-kit.pdf", en: "CES 2027 Media Kit", ja: "CES 2027 メディアキット", pages: 5, size: "2.5 MB", width: 960, height: 679 },
+  { file: "robofounders-ces-2027-media-kit.pdf", revision: "854b1d51eb92", en: "CES 2027 Media Kit", ja: "CES 2027 メディアキット", pages: 5, size: "2.5 MB", width: 960, height: 679 },
   { file: "ces-2027-participation-announcement.pdf", en: "RoboFounders at CES 2027", ja: "CES 2027 出展のお知らせ", pages: 1, size: "811 KB", width: 742, height: 960 },
   { file: "technology-innovation-announcement.pdf", en: "The technology behind Physical AI", ja: "Physical AIを支える技術", pages: 1, size: "382 KB", width: 742, height: 960 },
 ];
