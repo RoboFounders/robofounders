@@ -4235,6 +4235,10 @@ html[lang="ja"] .services-grid article:nth-child(2) strong {
 .news-article-inline-image {
   margin: 28px 0;
 }
+.news-article-inline-image.is-compact {
+  width: min(100%, 360px);
+  margin-inline: auto;
+}
 .news-article-inline-image img {
   display: block;
   width: 100%;

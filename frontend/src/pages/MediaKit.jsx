@@ -40,6 +40,7 @@ export default function MediaKit() {
               <section className="mk-asset-section" key={group} aria-labelledby={`mk-${group}`}>
                 <div className="mk-category-heading"><h2 id={`mk-${group}`}>{c[group]}</h2></div>
                 <div className={`mk-asset-grid mk-asset-grid-${group}`}>
+                  {group === "images" && <MediaKitAlbum />}
                   {mediaKitAssets.filter(asset => asset.group === group).map(asset => (
                     <article className="mk-asset-card" key={asset.file}>
                       <div className={`mk-asset-preview ${group === "logos" ? "mk-logo-preview" : ""} ${asset.dark ? "mk-preview-dark" : ""} ${asset.wide ? "mk-logo-wide" : ""}`}>
@@ -62,7 +63,6 @@ export default function MediaKit() {
                       <div className="mk-asset-info"><h3>{asset[lang]}</h3><p>{asset.detail}</p></div>
                     </article>
                   ))}
-                  {group === "images" && <MediaKitAlbum />}
                 </div>
               </section>
             ))}

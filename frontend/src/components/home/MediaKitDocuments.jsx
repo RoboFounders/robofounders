@@ -3,7 +3,7 @@ import { ArrowUpRight, Download, FileText, Minus, Plus, X } from "lucide-react";
 import { Dialog, DialogPortal, DialogOverlay, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { mediaKitDocuments } from "@/content/mediaKit";
+import { localizedMediaKitDocument, mediaKitDocuments } from "@/content/mediaKit";
 
 const copy = {
   en: {
@@ -11,14 +11,14 @@ const copy = {
     summary: "Company background, technology overviews, and our founder’s story in one document.",
     topics: ["Company & mission", "Motion technology", "Robotic hand R&D", "Founder profile", "Brand resources"],
     download: "Download PDF", view: "Read document", readKit: "Read media kit", close: "Close document", english: "English PDF", pages: "pages", page: "page", announcement: "ANNOUNCEMENT", of: "of", zoomIn: "Zoom in", zoomOut: "Zoom out",
-    descriptions: ["Our participation at CES 2027 and the innovations we’re bringing to the world.", "A closer look at our planetary roller screws and robotic hand R&D."],
+    japanese: "Japanese PDF", announcements: "Announcements — scroll for more",
   },
   ja: {
     heading: "メディアキット・発表資料", label: "CES 2027 エディション",
     summary: "会社概要、技術紹介、創業者のストーリーをひとつの資料にまとめました。",
     topics: ["会社概要・ミッション", "精密駆動技術", "ロボットハンド研究開発", "創業者紹介", "ブランド資料"],
     download: "PDFをダウンロード", view: "資料を読む", readKit: "メディアキットを読む", close: "資料を閉じる", english: "英語PDF", pages: "ページ", page: "ページ", announcement: "発表資料", of: "/", zoomIn: "拡大", zoomOut: "縮小",
-    descriptions: ["CES 2027への出展と、世界に発信するイノベーションをご紹介します。", "遊星ローラーねじとロボットハンドの研究開発についてご紹介します。"],
+    japanese: "日本語PDF", announcements: "発表資料一覧 — スクロールして表示",
   },
 };
 
@@ -30,11 +30,16 @@ function revisionSuffix(document) {
   return document.revision ? `?v=${document.revision}` : "";
 }
 
+// Preserve the published two-card layout as the sizing reference, including its responsive reflow.
+const layoutReferenceFiles = new Set(["ces-2027-participation-announcement.pdf", "technology-innovation-announcement.pdf"]);
+
 export default function MediaKitDocuments() {
   const { lang } = useLanguage();
   const c = copy[lang];
-  const [kit, ...announcements] = mediaKitDocuments;
-  const [selected, setSelected] = useState(null);
+  const [kit, ...documents] = mediaKitDocuments;
+  const announcements = [...documents].sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+  const [selectedDocument, setSelected] = useState(null);
+  const selected = selectedDocument && localizedMediaKitDocument(selectedDocument, lang);
   const [zoom, setZoom] = useState(1);
   const [activeTrigger, setActiveTrigger] = useState(null);
   const openDocument = (document, event) => {
@@ -42,7 +47,26 @@ export default function MediaKitDocuments() {
     setZoom(1);
     setSelected(document);
   };
-  const metadata = document => `${c.english} · ${document.pages} ${document.pages === 1 ? c.page : c.pages} · ${document.size}`;
+  const metadata = document => `${document.language === "ja" ? c.japanese : c.english} · ${document.pages} ${document.pages === 1 ? c.page : c.pages} · ${document.size}`;
+  const renderAnnouncement = (original, index) => {
+    const document = localizedMediaKitDocument(original, lang);
+    return (
+      <article className="mk-announcement" key={original.id || original.file}>
+        <button type="button" className="mk-announcement-cover" onClick={event => openDocument(document, event)} aria-label={`${c.view}: ${document[lang]}`}>
+          <img src={cover(document)} alt={document[lang]} width={document.width} height={document.height} decoding="async" loading="lazy" />
+        </button>
+        <div className="mk-announcement-copy">
+          <p className="mk-document-kicker">{c.announcement} / {String(index + 1).padStart(2, "0")}</p>
+          <h3>{document[lang]}</h3>
+          <p className="mk-announcement-summary">{document.summary[lang]}</p>
+          <p className="mk-document-meta">{metadata(document)}</p>
+          <div className="mk-document-actions">
+            <button type="button" className="mk-document-view" onClick={event => openDocument(document, event)} aria-label={`${c.view}: ${document[lang]}`}>{c.view}<ArrowUpRight size={14} aria-hidden="true" /></button>
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   return (
     <section className="mk-documents" aria-labelledby="mk-documents-title">
@@ -64,23 +88,13 @@ export default function MediaKitDocuments() {
             <span className="mk-booklet-caption">RoboFounders / CES 2027</span>
           </button>
         </article>
-        <div className="mk-announcement-stack">
-          {announcements.map((document, index) => (
-            <article className="mk-announcement" key={document.file}>
-              <button type="button" className="mk-announcement-cover" onClick={event => openDocument(document, event)} aria-label={`${c.view}: ${document[lang]}`}>
-                <img src={cover(document)} alt={document[lang]} width={document.width} height={document.height} decoding="async" />
-              </button>
-              <div className="mk-announcement-copy">
-                <p className="mk-document-kicker">{c.announcement} / 0{index + 1}</p>
-                <h3>{document[lang]}</h3>
-                <p className="mk-announcement-summary">{c.descriptions[index]}</p>
-                <p className="mk-document-meta">{metadata(document)}</p>
-                <div className="mk-document-actions">
-                  <button type="button" className="mk-document-view" onClick={event => openDocument(document, event)} aria-label={`${c.view}: ${document[lang]}`}>{c.view}<ArrowUpRight size={14} aria-hidden="true" /></button>
-                </div>
-              </div>
-            </article>
-          ))}
+        <div className="mk-announcement-panel">
+          <div className="mk-announcement-sizing" aria-hidden="true" inert>
+            {documents.filter(document => layoutReferenceFiles.has(document.file)).map(renderAnnouncement)}
+          </div>
+          <div className="mk-announcement-stack" role="region" aria-label={c.announcements} tabIndex={0}>
+            {announcements.map(renderAnnouncement)}
+          </div>
         </div>
       </div>
       <Dialog open={Boolean(selected)} onOpenChange={open => { if (!open) setSelected(null); }}>

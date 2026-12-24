@@ -19,7 +19,7 @@ export function NewsProvider({ children }) {
     setError(false);
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     fetchSanityNews(controller.signal).then((documents) => {
-      if (active) setPublished(documents.map(normalizeNews).filter((article) => article && !newsArticles[article.id]));
+      if (active) setPublished(documents.map(normalizeNews).filter((article) => article && article.id !== "test-news-article" && !newsArticles[article.id]));
     }).catch(() => {
       if (active) setError(true);
     }).finally(() => {

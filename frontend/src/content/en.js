@@ -388,6 +388,7 @@ const en = {
       ],
     ],
     news: [
+      ["Dec 24, 2026", "From Japanese Precision Engineering to the Future of Global Physical AI", "RoboFounders brings robotic fingers under 30g, Planetary Roller Screws, an interactive hand challenge, and Robo-Hina to CES 2027."],
       ["Dec 18, 2026","RoboFounders to Showcase Japan’s Precision Engineering for Physical AI at CES 2027: Live from Booth 01","As Japan advances its Physical AI strategy with an estimated ¥10.5 trillion in public and private investment by FY2040, RoboFounders highlights the importance of motion technology and precision manufacturing in the next generation of robotics."],
       [
         "Dec 11, 2026",

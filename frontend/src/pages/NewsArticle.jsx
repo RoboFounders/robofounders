@@ -216,8 +216,8 @@ export default function NewsArticle() {
                   {section.heading && <h2>{section.heading}</h2>}
                   {section.blocks?.map((block, index) => {
                     if (block.type === "image") return (
-                      <figure className="news-article-inline-image" key={index}>
-                        <img src={article.images[block.imageKey]} alt={block.alt} loading="lazy" width="965" height="635" />
+                      <figure className={`news-article-inline-image${block.compact ? " is-compact" : ""}`} key={index}>
+                        <img src={article.images[block.imageKey]} alt={block.alt} loading="lazy" width={block.width || 965} height={block.height || 635} />
                         {block.caption && <figcaption>{block.caption}</figcaption>}
                       </figure>
                     );

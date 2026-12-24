@@ -74,3 +74,14 @@ test("an unpublished or missing article renders the not-found page", async () =>
   expect(container.textContent).toContain("404");
   expect(container.querySelector("h1").textContent).toBe(en.ui.notFound);
 });
+
+test("the test article is excluded without hiding real CMS news", async () => {
+  fetchSanityNews.mockResolvedValue([
+    { ...documentNews, slug: "test-news-article", en: { title: "Test news article" } },
+    documentNews,
+  ]);
+  await act(async () => root.render(<NewsProvider><Updates /></NewsProvider>));
+  expect(container.querySelector('a[href="/news/test-news-article"]')).toBeNull();
+  expect(container.querySelector('a[href="/news/new-client-news"]')).not.toBeNull();
+  expect(container.querySelector('.news-tiles a').getAttribute('href')).toBe('/news/ces-2027-movement-dexterity');
+});

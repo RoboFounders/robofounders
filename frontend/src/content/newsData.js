@@ -3,8 +3,10 @@ import { ces2027Opportunities } from "./ces2027Opportunities";
 import { ces2027MicExhibition } from "./ces2027MicExhibition";
 import { techHubYokohama } from "./techHubYokohama";
 import { ces2027PrecisionEngineering } from "./ces2027PrecisionEngineering";
+import { ces2027MovementDexterity } from "./ces2027MovementDexterity";
 
 export const newsArticles = {
+  [ces2027MovementDexterity.id]: ces2027MovementDexterity,
   [ces2027PrecisionEngineering.id]: ces2027PrecisionEngineering,
   [techHubYokohama.id]: techHubYokohama,
   [ces2027MicExhibition.id]: ces2027MicExhibition,

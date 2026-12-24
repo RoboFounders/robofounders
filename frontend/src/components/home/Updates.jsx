@@ -17,6 +17,7 @@ const eventImages = [
 
 // Keep these in the same order as the localized news cards.
 const newsCards = [
+  ["ces-2027-movement-dexterity", "/images/news/ces-2027-movement-dexterity/ces-2027.jpg", "contain"],
   ["ces-2027-precision-engineering-booth-01", "/images/news/ces-2027-precision-engineering/physical-ai-robotics.jpg", "contain"],
   ["tech-hub-yokohama-2026", media.techHubYokohama, "contain"],
   ["ces-2027-mic-overseas-expansion", media.ces2027Mic, "contain"],
@@ -42,18 +43,18 @@ const newsCards = [
 
 export default function Updates() {
   const { t, lang } = useLanguage();
-  const { published } = useNews();
+  const { published, articles } = useNews();
   const cards = [
     ...published.map((article) => {
       const content = article[lang] || article.en;
       return { slug: article.id, image: article.images.hero, imageStyle: article.heroDisplay,
-        date: content.dateLabel, title: content.title, body: content.lead };
+        date: content.dateLabel, title: content.title, body: content.lead, sortDate: article.publishedAt.slice(0, 10) };
     }),
     ...t.updates.news.map(([date, title, body], index) => {
       const [slug, image = media.newsBanner, imageStyle] = newsCards[index] || [];
-      return { slug, image, imageStyle, date, title, body };
+      return { slug, image, imageStyle, date, title, body, sortDate: articles[slug]?.date.replaceAll(".", "-") || "" };
     }),
-  ];
+  ].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
   const newsRail = useRef(null);
   const scrollDirection = useRef(0);
   const scrollFrame = useRef(null);
