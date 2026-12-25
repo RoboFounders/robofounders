@@ -24,6 +24,7 @@ import ProductImage from "@/components/shared/ProductImage";
 import FieldGallery from "@/components/home/FieldGallery";
 import Team from "@/components/home/Team";
 import Updates from "@/components/home/Updates";
+import PhysicalsiBanner from "@/components/home/PhysicalsiBanner";
 import AccessibleLoopVideo from "@/components/shared/AccessibleLoopVideo";
 import HeroProductVideo from "@/components/home/HeroProductVideo";
 
@@ -91,6 +92,7 @@ export default function Home() {
             </figure>
           </div>
         </section>
+        <PhysicalsiBanner />
         <Updates />
         <section className="section core-motion-section" id="technology">
           <div className="wrap core-motion-grid">
